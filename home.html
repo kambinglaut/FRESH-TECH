@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriTech - Solusi Pertanian Modern</title>
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Config for Custom Colors/Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#4ade80',
+                            DEFAULT: '#16a34a',
+                            dark: '#15803d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles & Animations */
+        .hero-pattern {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1500937386664-56d1dfef4e22?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 1s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hover effect for cards */
+        .service-card:hover i {
+            transform: scale(1.1) rotate(5deg);
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="leaf" class="text-brand h-8 w-8"></i>
+                    <span class="font-bold text-2xl text-gray-900 tracking-tight">Agri<span class="text-brand">Tech</span></span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#beranda" class="text-gray-600 hover:text-brand transition-colors font-medium">Beranda</a>
+                    <a href="#tentang" class="text-gray-600 hover:text-brand transition-colors font-medium">Tentang</a>
+                    <a href="#layanan" class="text-gray-600 hover:text-brand transition-colors font-medium">Layanan</a>
+                    <a href="#galeri" class="text-gray-600 hover:text-brand transition-colors font-medium">Galeri</a>
+                    <a href="#kontak" class="bg-brand text-white px-6 py-2 rounded-full hover:bg-brand-dark transition-all shadow-md hover:shadow-lg">Kontak Kami</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-brand focus:outline-none">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#beranda" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand hover:bg-green-50">Beranda</a>
+                <a href="#tentang" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand hover:bg-green-50">Tentang</a>
+                <a href="#layanan" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand hover:bg-green-50">Layanan</a>
+                <a href="#galeri" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand hover:bg-green-50">Galeri</a>
+                <a href="#kontak" class="block px-3 py-2 mt-4 text-center rounded-md text-base font-medium bg-brand text-white hover:bg-brand-dark">Kontak Kami</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero-pattern h-screen flex items-center pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center fade-in-up">
+            <span class="text-brand-light font-semibold tracking-wider uppercase text-sm md:text-base mb-4 block">Tumbuh Bersama Alam</span>
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
+                Masa Depan Pertanian <br/> Ada di Tangan Kita
+            </h1>
+            <p class="mt-4 text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto font-light">
+                Meningkatkan produktivitas dan kesejahteraan petani lokal melalui inovasi teknologi dan edukasi agrikultur berkelanjutan.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#layanan" class="bg-brand hover:bg-brand-dark text-white font-semibold py-3 px-8 rounded-full transition-all shadow-lg hover:shadow-xl text-lg flex items-center justify-center gap-2">
+                    Jelajahi Layanan <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+                <a href="#tentang" class="bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white font-semibold py-3 px-8 rounded-full transition-all border border-white/50 text-lg">
+                    Pelajari Lebih Lanjut
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Section -->
+    <section id="tentang" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <!-- Image -->
+                <div class="lg:w-1/2 w-full relative">
+                    <div class="absolute inset-0 bg-brand rounded-2xl transform translate-x-4 translate-y-4 -z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Petani Modern" class="rounded-2xl shadow-xl w-full h-auto object-cover border-4 border-white">
+                </div>
+                <!-- Text -->
+                <div class="lg:w-1/2 w-full">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-100 text-brand text-sm font-semibold mb-6">
+                        <i data-lucide="info" class="w-4 h-4"></i> Tentang AgriTech
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Mendukung Ketahanan Pangan Nasional</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        AgriTech adalah platform digital yang didedikasikan untuk menjembatani petani tradisional dengan teknologi modern. Kami percaya bahwa dengan informasi yang tepat, pertanian Indonesia dapat bersaing di tingkat global.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Project ini dibangun sebagai bentuk dedikasi dari siswa <strong>SMK Telkom Purwokerto</strong> untuk memajukan sektor agrikultur melalui digitalisasi.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-green-100 p-3 rounded-lg text-brand">
+                                <i data-lucide="sprout" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">100% Organik</h4>
+                                <p class="text-sm text-gray-500">Mendukung metode tanam ramah lingkungan.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-green-100 p-3 rounded-lg text-brand">
+                                <i data-lucide="tractor" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Teknologi Terkini</h4>
+                                <p class="text-sm text-gray-500">Pemanfaatan IoT untuk irigasi.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Layanan Section -->
+    <section id="layanan" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand font-semibold tracking-wider uppercase text-sm block mb-2">Layanan Kami</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Solusi Lengkap untuk Petani</h2>
+                <p class="text-gray-600">Kami menyediakan berbagai layanan untuk membantu mengoptimalkan hasil panen dan manajemen pertanian Anda.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 border border-gray-100 service-card group">
+                    <div class="w-14 h-14 bg-green-50 rounded-xl flex items-center justify-center text-brand mb-6 group-hover:bg-brand group-hover:text-white transition-colors duration-300">
+                        <i data-lucide="book-open" class="w-7 h-7 transition-transform"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Edukasi Pertanian</h3>
+                    <p class="text-gray-600 leading-relaxed mb-4">Akses artikel, video, dan panduan menanam berbagai komoditas sesuai dengan standar modern.</p>
+                    <a href="#" class="text-brand font-medium flex items-center gap-1 hover:gap-2 transition-all">Baca selengkapnya <i data-lucide="chevron-right" class="w-4 h-4"></i></a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 border border-gray-100 service-card group">
+                    <div class="w-14 h-14 bg-green-50 rounded-xl flex items-center justify-center text-brand mb-6 group-hover:bg-brand group-hover:text-white transition-colors duration-300">
+                        <i data-lucide="store" class="w-7 h-7 transition-transform"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Pasar Digital</h3>
+                    <p class="text-gray-600 leading-relaxed mb-4">Jual hasil panen langsung ke konsumen tanpa perantara untuk mendapatkan harga yang lebih baik.</p>
+                    <a href="#" class="text-brand font-medium flex items-center gap-1 hover:gap-2 transition-all">Mulai berjualan <i data-lucide="chevron-right" class="w-4 h-4"></i></a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 border border-gray-100 service-card group">
+                    <div class="w-14 h-14 bg-green-50 rounded-xl flex items-center justify-center text-brand mb-6 group-hover:bg-brand group-hover:text-white transition-colors duration-300">
+                        <i data-lucide="users" class="w-7 h-7 transition-transform"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Konsultasi Ahli</h3>
+                    <p class="text-gray-600 leading-relaxed mb-4">Konsultasikan masalah hama, penyakit tanaman, atau kesuburan tanah dengan penyuluh kami.</p>
+                    <a href="#" class="text-brand font-medium flex items-center gap-1 hover:gap-2 transition-all">Tanya sekarang <i data-lucide="chevron-right" class="w-4 h-4"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistik Section -->
+    <section class="py-16 bg-brand">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-white/20">
+                <div class="px-4">
+                    <h4 class="text-4xl font-bold text-white mb-2">500+</h4>
+                    <p class="text-green-100">Petani Bergabung</p>
+                </div>
+                <div class="px-4">
+                    <h4 class="text-4xl font-bold text-white mb-2">10k+</h4>
+                    <p class="text-green-100">Ton Hasil Panen</p>
+                </div>
+                <div class="px-4">
+                    <h4 class="text-4xl font-bold text-white mb-2">50+</h4>
+                    <p class="text-green-100">Desa Terjangkau</p>
+                </div>
+                <div class="px-4">
+                    <h4 class="text-4xl font-bold text-white mb-2">100%</h4>
+                    <p class="text-green-100">Dukungan Komunitas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri Section -->
+    <section id="galeri" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <span class="text-brand font-semibold tracking-wider uppercase text-sm block mb-2">Galeri Pertanian</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Potret Lapangan</h2>
+                </div>
+                <div class="hidden md:block">
+                    <button class="flex items-center gap-2 text-brand hover:text-brand-dark font-medium transition-colors">
+                        Lihat Semua <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <!-- Gallery Item 1 -->
+                <div class="relative group overflow-hidden rounded-2xl shadow-sm h-64">
+                    <img src="https://images.unsplash.com/photo-1595841696677-6489ff3f8cd1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Padi" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h4 class="text-white font-bold text-xl">Panen Padi</h4>
+                        <p class="text-gray-300 text-sm">Banyumas, Jawa Tengah</p>
+                    </div>
+                </div>
+                <!-- Gallery Item 2 -->
+                <div class="relative group overflow-hidden rounded-2xl shadow-sm h-64">
+                    <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sayuran" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h4 class="text-white font-bold text-xl">Sayur Organik</h4>
+                        <p class="text-gray-300 text-sm">Hasil panen hidroponik</p>
+                    </div>
+                </div>
+                <!-- Gallery Item 3 -->
+                <div class="relative group overflow-hidden rounded-2xl shadow-sm h-64">
+                    <img src="https://images.unsplash.com/photo-1530836369250-ef71a3fc5ce5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Traktor" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h4 class="text-white font-bold text-xl">Teknologi Traktor</h4>
+                        <p class="text-gray-300 text-sm">Membajak sawah modern</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak Section / CTA -->
+    <section id="kontak" class="py-20 bg-gray-900 text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full bg-brand/20 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-64 h-64 rounded-full bg-brand/20 blur-3xl"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h2 class="text-3xl md:text-5xl font-bold mb-6">Siap Mengembangkan Pertanian Anda?</h2>
+            <p class="text-gray-400 mb-10 text-lg">Bergabunglah bersama komunitas AgriTech dan dapatkan informasi serta teknologi terbaru seputar dunia pertanian.</p>
+            
+            <form class="flex flex-col sm:flex-row gap-4 justify-center max-w-2xl mx-auto" onsubmit="event.preventDefault(); alert('Pesan berhasil dikirim! (Ini hanya demo)');">
+                <input type="email" placeholder="Masukkan email Anda" required class="px-6 py-4 rounded-full bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-brand w-full sm:w-auto flex-grow">
+                <button type="submit" class="bg-brand hover:bg-brand-dark text-white font-semibold py-4 px-8 rounded-full transition-all whitespace-nowrap">
+                    Berlangganan
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-gray-400 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- Brand -->
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i data-lucide="leaf" class="text-brand h-6 w-6"></i>
+                        <span class="font-bold text-xl text-white tracking-tight">Agri<span class="text-brand">Tech</span></span>
+                    </div>
+                    <p class="text-sm leading-relaxed max-w-sm mb-4">
+                        Solusi digital untuk memajukan pertanian Indonesia. Dibuat dengan antusiasme untuk tugas PSAS.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-500 hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-gray-500 hover:text-white transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-gray-500 hover:text-white transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+
+                <!-- Tautan -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Tautan Cepat</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#beranda" class="hover:text-brand transition-colors">Beranda</a></li>
+                        <li><a href="#tentang" class="hover:text-brand transition-colors">Tentang Kami</a></li>
+                        <li><a href="#layanan" class="hover:text-brand transition-colors">Layanan</a></li>
+                        <li><a href="#galeri" class="hover:text-brand transition-colors">Galeri</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kontak -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Hubungi Kami</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-brand shrink-0"></i>
+                            <span>SMK Telkom Purwokerto, Jawa Tengah, Indonesia</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="mail" class="w-5 h-5 text-brand shrink-0"></i>
+                            <span>hello@agritech.edu</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-gray-800 text-sm text-center flex flex-col md:flex-row justify-between items-center">
+                <p>&copy; 2026 AgriTech Project PSAS. All rights reserved.</p>
+                <p class="mt-2 md:mt-0">Dibuat oleh <span class="text-white font-medium">FRESH TECH</span> - SMK Telkom Purwokerto</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Interaktif -->
+    <script>
+        // Inisialisasi ikon dari Lucide
+        lucide.createIcons();
+
+        // Logika untuk Menu Mobile (Hamburger)
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = mobileMenuBtn.querySelector('i');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            
+            // Ganti icon hamburger ke close (X)
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenuBtn.innerHTML = '<i data-lucide="menu" class="h-6 w-6"></i>';
+            } else {
+                mobileMenuBtn.innerHTML = '<i data-lucide="x" class="h-6 w-6"></i>';
+            }
+            lucide.createIcons(); // render ulang icon
+        });
+
+        // Tutup menu mobile saat link di klik
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.innerHTML = '<i data-lucide="menu" class="h-6 w-6"></i>';
+                lucide.createIcons();
+            });
+        });
+
+        // Efek Navbar saat di-scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.replace('bg-white/90', 'bg-white/95');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.replace('bg-white/95', 'bg-white/90');
+            }
+        });
+    </script>
+</body>
+</html>
